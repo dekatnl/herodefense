@@ -12,14 +12,15 @@ article{flex:1;min-height:0;display:grid;place-items:center;background:#126396;b
 canvas{image-rendering:pixelated}#map{width:100%;height:100%}
 section{font-size:12px;color:#c3d6fa;height:24px}#msg{text-align:right}nav button{flex:1;height:98px;padding:1px;color:var(--c);font-size:13px;border-color:var(--c);background:linear-gradient(#293861,#171f3f)}nav canvas{display:block;width:52px;margin:auto}small{display:block;color:#ffda69;font-size:13px}#go,#up{flex:1;background:#49e5bb;color:#072d38;border-color:#95ffdf;font-size:16px}#gold{color:#ffda62}#hp{color:#ff788b}#panel{display:none;height:98px}#stats{flex:1;font-size:13px}aside{position:absolute;background:#10172eee;padding:22px;border:2px solid #7aeaff;border-radius:14px;text-align:center;display:none}h2{margin:0 0 15px}
 @media(max-height:740px){nav button,#panel{height:80px}nav canvas{width:40px}main{gap:4px}section{font-size:11px}}
+#team{color:#74f6ff;font-size:13px}#go{font-size:14px}aside{max-height:97%;overflow:auto;touch-action:pan-y;padding:12px;width:94%}aside *{touch-action:pan-y}#modal p{font:clamp(11px,1.7dvh,14px)/1.3 monospace;text-align:left}#msg{font-size:11px}nav button{min-width:0}#title{font-size:18px}#panel button{font-size:13px}
 </style>
 <main><header><strong>HERO <i>TIDE</i></strong><span id=hp></span><span id=gold></span><button id=speed>1×</button><button id=pause>II</button></header>
-<article><canvas id=map width=200 height=260></canvas><aside id=modal><h2 id=title></h2><button id=resume>Verder</button> <button id=reset>Opnieuw</button></aside></article>
+<article><canvas id=map width=200 height=260></canvas><aside id=modal><h2 id=title></h2><div style="position:sticky;bottom:0;background:#10172e;padding:3px"><button id=resume>Verder</button> <button id=reset>Opnieuw</button></div></aside></article>
 <section><b id=wave></b><span id=msg></span></section><nav id=cards></nav>
 <header id=panel><div id=stats></div><button id=up></button><button id=sell></button><button id=closeBtn>×</button></header>
-<footer><button id=info>?</button><button id=go></button></footer></main>
+<footer><button id=info>?</button><button id=team></button><button id=go></button></footer></main>
 <script>
-const $=s=>document.getElementById(s),c=map.getContext('2d'),names=['Vonk','Aqua','Volt','Flora'],cost=[70,60,90,55],skill=['Vuurexplosie','Vertragende golf','Kettingbliksem','Gifdoorns'],colors=['#ff7651','#52dcff','#ffdc4c','#85ed73'],dark=['#af2141','#3254cc','#9a54c7','#168060']
+const $=s=>document.getElementById(s),c=map.getContext('2d'),names=['Vonk','Aqua','Volt','Flora','Frost','Titan','Cyclone','Eclipse'],cost=[70,60,90,55,80,95,75,115],skill=['Vuurexplosie','Vertragende golf','Kettingbliksem','Gifdoorns','IJskristallen','Aardbeving','Windstoot','Zwart gat'],colors=['#ff7651','#52dcff','#ffdc4c','#85ed73','#bcfaff','#ffad69','#83ffce','#de94ff'],dark=['#af2141','#3254cc','#9a54c7','#168060','#5572e5','#8c4234','#087f94','#6726af']
 let ctx=c
 function box(x,y,w,h,k){ctx.fillStyle=k;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function sprite(x,y,s,p){s.forEach((r,j)=>[...r].forEach((a,i)=>{if(+a)box(x+i,y+j,1,1,p[a-1])}))}
@@ -28,7 +29,14 @@ function hero(x,y,i,l=0){
 let a=colors[i],b=dark[i]
 if(l>=2)for(let j=-1;j<=1;j+=2)for(let n=0;n<6;n++)box(x+j*(6+n),y-6-n,2,7-n,l==3?'#ffe77c':a)
 sprite(x-8,y-16,['0001100000011000','0012311111132100','0012333333332100','0013322222223100','0122111111112210','0121444114441210','0121144114411210','0011111111111100','0012215555122100','0123311331133210','0121113443111210','0113311331133110','0121115555111210','0122111111112210','0121331001331210','0111111001111110'],[ink,b,a,'white','#ffdc68'])
-let emblem=[['00100','01101','01211','11221','12221','01110'],['00100','00100','01110','11211','12211','01110'],['00111','01110','11111','00110','01100','01000'],['11001','12111','01210','00100','00100','01110']][i]
+let emblem=[['00100','01101','01211','11221','12221','01110'],['00100','00100','01110','11211','12211','01110'],['00111','01110','11111','00110','01100','01000'],['11001','12111','01210','00100','00100','01110'],['10101','01110','11211','01110','10101'],['01110','12221','12211','11111','01110'],['11111','00012','11110','21000','01110'],['01110','12000','12001','11211','01110']][i]
+if(i===4)for(let j of [-1,1])for(let n=0;n<5;n++)box(x+j*(6+n*.5),y-13-n,2,6-n,a)
+if(i===5)for(let j of [-1,1]){box(x+j*8-3,y-9,6,7,b);box(x+j*8-3,y-9,6,2,a);box(x+j*8-2,y-6,4,2,'#633440')}
+if(i===6)for(let j of [-1,1])for(let n=0;n<3;n++)box(x+j*8-2+n,y-13+n*2,5-n,1,'white')
+if(i===7){box(x-5,y-9,10,2,b);box(x-1,y-10,2,3,a);for(let n=0;n<5;n++)box(x-9+n*4,y-15-Math.sin(n)*2,2,2,a)}
+if(l>=1)for(let j of [-1,1])box(x+j*6-1,y-7,3,2,l==3?'#fff':a)
+if(l==3)for(let j=-1;j<=1;j++)box(x+j*3-1,y-21,2,2,'#ffe469')
+
 sprite(x-2,y-20,emblem,[l==3?'#fff':a,'#ffffce'])
 }
 let seed=48,R=n=>(seed=seed*16807%2147483647)%n
@@ -48,17 +56,21 @@ for(let n=0;n<115;n++){let x=12+R(175),y=8+R(245);if(block({x,y}))continue;box(x
 for(let x of [10,19,28])sprite(x,21,['1000','1100','0110','0011','0110','1100','1000'],['#b36147'])
 sprite(175,225,['00001110000','00112221100','11223332211','12334343321','12334443321','12334443321','01233433210','01233333210','00123332100','00012221000','00001110000'],[ink,'#fff','#2686db','#73ffff'])
 ctx=c
+let page=0,holes=[]
+const chiefs={4:'Kloof',8:'Bastion',12:'Umbra'}
+team.onclick=()=>{if(paused||drag)return;page=1-page;sel=null;pick=-1;ui()}
 let money,h,w,left,timer,en,fx,run,paused,end,sel,pick,drag,rate,time=0
-function resetGame(){money=160;h=10;w=left=0;en=[];fx=[];run=paused=end=false;sel=drag=null;pick=-1;rate=1;pads.length=0;modal.style.display='none';ui()}
+function resetGame(){holes=[];page=0;money=175;h=10;w=left=0;en=[];fx=[];run=paused=end=false;sel=drag=null;pick=-1;rate=1;pads.length=0;modal.style.display='none';ui()}
 function price(t){return Math.round(cost[t.i]*(.8+.45*t.l))}
-function range(t){return [53,55,49,60][t.i]+t.l*5}
+function range(t){return [53,55,49,60,54,46,57,62][t.i]+t.l*5}
 function ui(){
-hp.textContent='♥ '+h;gold.textContent='● '+money;wave.textContent='Golf '+w+'/10';speed.textContent=rate+'×'
-go.textContent=run?'Slimes over · '+(left+en.length):'▶  Start golf '+Math.min(10,w+1)+(w==9?' • BAAS':'');go.disabled=run||end
+hp.textContent='♥ '+h;gold.textContent='● '+money;wave.textContent='Golf '+w+'/12';speed.textContent=rate+'×'
+go.textContent=run?'Slimes over · '+(left+en.length):'▶  Start golf '+Math.min(12,w+1)+(chiefs[w+1]?' · '+chiefs[w+1]:'');go.disabled=run||end
 msg.textContent=sel?skill[sel.t.i]:pick>=0?skill[pick]+' · kies plek':'Sleep een held op het gras'
 cards.style.display=sel?'none':'flex';panel.style.display=sel?'flex':'none'
 if(sel){let t=sel.t;stats.innerHTML=names[t.i]+' • '+(t.l+1)+'/4<small>Bereik '+range(t)+'</small>';up.textContent=t.l==3?'MAX':'↑ '+price(t);up.disabled=t.l==3||money<price(t);sell.innerHTML='Verkoop<small>+ '+Math.floor(t.p*.7)+'</small>'}
-Array.from(cards.children).forEach((b,i)=>{b.disabled=money<cost[i];b.style.backgroundColor=i==pick?colors[i]:'';b.style.outline=i==pick?'2px solid white':''})
+team.textContent=page?'‹ Helden 1':'Helden 2 ›'
+Array.from(cards.children).forEach((b,i)=>{b.style.display=(i>>2)==page?"block":"none";b.disabled=money<cost[i];b.style.backgroundColor=i==pick?colors[i]:'';b.style.outline=i==pick?'2px solid white':''})
 }
 function pos(e){let r=map.getBoundingClientRect();return {x:(e.clientX-r.left)*200/r.width,y:(e.clientY-r.top)*260/r.height}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
@@ -99,41 +111,52 @@ sell.onclick=()=>{if(paused||!sel)return;money+=Math.floor(sel.t.p*.7);pads.spli
 speed.onclick=()=>{rate=3-rate;ui()}
 function pauseGame(s){paused=true;drag=null;modal.style.display='block';$('title').innerHTML=s;resume.style.display=end?'none':''}
 pause.onclick=()=>{if(!end)pauseGame('Pauze')}
-info.onclick=()=>{if(!end)pauseGame('Hero Tide • 0.2<p style="font:14px/1.6 monospace">Sleep een held op het gras.<br>Groen = vrij • rood = bezet<br>Tik opnieuw op de heldenkaart om te annuleren.<br>Tik op een held voor upgrades.<br><br>Vonk • schade in een gebied<br>Aqua • vertraagt groepen<br>Volt • raakt meerdere slimes<br>Flora • vergiftigt slimes<br><br>De grote baas kost 10 levens.</p>')}
+info.onclick=()=>{if(!end)pauseGame('Hero Tide • 0.4<p>Sleep naar gras of tik een held en dan het veld. Wissel via Helden 1/2. Tik een geplaatste held voor upgrades.<br><br>Vonk · explosie<br>Aqua · vertraagt groepen<br>Volt · kettingbliksem<br>Flora · gif<br>Frost · bevriest groepen<br>Titan · breekt pantser<br>Cyclone · blaast slimes terug<br>Eclipse · trekt slimes samen<br><br>Roze slimes splitsen. Staal dempt schade tot het breekt. Bazen weerstaan controle en kosten 10 levens.<br>4 Kloof · splitst in vier<br>8 Bastion · zwaar pantser<br>12 Umbra · roept helpers op</p>')}
 reset.onclick=resetGame;resume.onclick=()=>{paused=false;modal.style.display='none'}
 document.onvisibilitychange=()=>{if(document.hidden&&run&&!paused)pauseGame('Pauze')}
-go.onclick=()=>{if(run||paused)return;run=true;left=6+w*2;w++;timer=0;sel=null;pick=-1;ui()}
+go.onclick=()=>{if(run||paused)return;run=true;left=6+Math.min(w,9)*2;w++;timer=0;sel=null;pick=-1;ui()}
 function burst(p,i,n){for(let j=0;j<n;j++)fx.push({x:p.x,y:p.y,i,v:R(60)-30,u:R(60)-42,a:0})}
 function beam(p,e,i,l,r){fx.push({x:p.x,y:p.y,z:e.x,q:e.y,i,l,r,a:0});burst(e,i,4+l*3)}
 function tick(dt){
 time+=dt;fx=fx.filter(f=>(f.a+=dt)<.38)
 if(!run)return
 if(left&&(timer-=dt)<=0){
-let boss=w==10&&left==1,fast=!boss&&w>=3&&left%4==0,big=!boss&&!fast&&w>=5&&left%5==0
-let max=(21+w*w*4.4)*(boss?5:big?1.8:fast?.67:1)
-en.push({x:-8,y:24,d:0,h:max,max,boss,big,fast,v:(22+2*w)*(boss?.62:big?.78:fast?1.55:1),slow:0,g:0,hit:0});left--;timer=1.04-w*.045}
+let boss=!!chiefs[w]&&left==1,armor=boss?w==8:w>=5&&left%6==0,split=boss?w==4:!armor&&w>=3&&left%5==0,fast=!boss&&!armor&&!split&&w>=2&&left%4==0,big=!boss&&!armor&&!split&&!fast&&w>=6&&left%7==0
+let max=(21+w*w*(3.65+Math.max(0,w-6)*.14))*(boss?(w==4?3:w==8?4.3:5.7):big?1.75:split?.82:fast?.67:1)
+en.push({x:-8,y:24,d:0,h:max,max,boss,big,fast,split,shield:armor?(boss?14:3):0,v:(22+2*w)*(boss?.62:big?.78:fast?1.55:1),slow:0,g:0,hit:0,call:4});left--;timer=1.04-w*.042}
+let babies=[]
+function child(e,j){let max=(21+w*w*(3.65+Math.max(0,w-6)*.14))*.32;babies.push({x:e.x,y:e.y,d:Math.max(0,e.d-j*12),v:42+w,h:max,max,mini:true,slow:0,g:0,hit:0})}
+holes=holes.filter(o=>(o.life-=dt)>0)
 for(let e of en){
+if(e.boss&&w==12&&(e.call-=dt)<=0){child(e,0);child(e,1);e.call=4}
 if((e.g-=dt)>0)e.h-=dt*e.poison
-e.hit-=dt;e.d+=e.v*dt*((e.slow-=dt)>0?e.factor:1)
+e.hit-=dt;e.slow-=dt
+let v=e.v*(e.slow>0?e.factor:1)
+for(let o of holes)if(Math.abs(o.d-e.d)<o.r){e.h-=dt*o.power;v=e.boss?v*.8:v*.42+Math.max(-55,Math.min(55,(o.d-e.d)*5));break}
+if(!(e.freeze>time))e.d=Math.max(0,e.d+v*dt)
 let d=e.d
 for(let j=1;j<route.length;j++){let [x,y]=route[j-1],[u,v]=route[j],a=Math.hypot(u-x,v-y);if(d<=a){e.x=x+(u-x)*d/a;e.y=y+(v-y)*d/a;break}d-=a}}
 en.sort((a,b)=>b.d-a.d)
 for(let p of pads){
 let t=p.t;if(!t||(t.cd-=dt)>0)continue
 let {i,l}=t,e=en.find(b=>b.h>0&&dist(p,b)<range(t));if(!e)continue
-t.cd=[1.11,1.35,.96,.68][i]*(1-l*.12)
-let dmg=[17,8,13,9][i]*(1+l*.78),r=[20,25,0,0][i]+l*5
-let targets=i<2?en.filter(b=>dist(e,b)<=r):[e]
+t.cd=[1.11,1.35,.96,.68,2.25,1.85,1.65,3.2][i]*(1-l*.12)
+let dmg=[17,8,13,9,13,31,11,17][i]*(1+l*.78),r=[20,25,0,0,22,28,21,32][i]+l*5
+if(i==7)holes.push({x:e.x,y:e.y,d:e.d,r,life:1.55+l*.25,power:dmg*.85})
+t.flash=time+.22
+let targets=i<2||i>=4?en.filter(b=>dist(e,b)<=r):[e]
 if(i==2){while(targets.length<2+l){let b=en.find(b=>b.h>0&&!targets.includes(b)&&dist(targets.at(-1),b)<36+l*5);if(!b)break;targets.push(b)}}
 let src={x:p.x,y:p.y-11}
-for(let b of targets){b.hit=.08;b.h-=dmg
+for(let b of targets){b.hit=.08;if(b.shield>0){b.shield=Math.max(0,b.shield-(i==5?7:1));b.h-=dmg*(i==5?1.6:.4)}else b.h-=dmg
+if(i===4&&!(b.thaw>time)){b.freeze=time+(.68+l*.23)*(b.boss?.3:1);b.thaw=b.freeze+1}
+if(i===6&&!(b.wind>time)){b.d=Math.max(0,b.d-(13+l*6)*(b.boss?.2:1));b.wind=time+1.3}
 if(i==1){b.slow=1.3+l*.25;b.factor=.66-l*.08}
 if(i==3){b.g=2;b.poison=dmg*.85}
 if(i==2||b===e)beam(src,b,i,l,r);src=b}
 }
-en=en.filter(e=>{if(e.h<=0){money+=6;burst(e,e.boss?0:e.fast?2:3,e.boss?55:16)}else if(e.d>=len-9)h=Math.max(0,h-(e.boss?10:1));else return true;ui();return false})
-if(!h||(!left&&!en.length)){run=false;if(!h||w==10){end=true;pauseGame(h?'Eiland gered!':'Schild gebroken')}else money+=28;ui()}
-else go.textContent='Slimes over · '+(left+en.length)
+en=en.filter(e=>{if(e.h<=0){money+=e.mini?1:e.boss?40:6;if(e.split)for(let j=0;j<(e.boss?4:2);j++)child(e,j);burst(e,e.boss?0:e.fast?2:3,e.boss?55:16)}else if(e.d>=len-9)h=Math.max(0,h-(e.boss?10:1));else return true;ui();return false})
+en.push(...babies);if(!h||(!left&&!en.length)){run=false;if(!h||w==12){end=true;pauseGame(h?'Eiland gered!':'Schild gebroken')}else money+=35;ui()}
+else {let boss=en.find(e=>e.boss);go.textContent=boss?chiefs[w]+' • '+Math.ceil(100*boss.h/boss.max)+'%':'Slimes over · '+(left+en.length)}
 }
 function ring(x,y,r,k,width=1){c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle=k;c.lineWidth=width;c.stroke()}
 function draw(){
@@ -150,22 +173,36 @@ let K=colors[t.i];c.fillStyle='#15353577';c.beginPath();c.ellipse(x+2,y+5,11,5,0
 if(t.l){c.shadowColor=K;c.shadowBlur=5;ring(x,y,9+t.l,K);c.shadowBlur=0
 for(let j=0;j<t.l*3;j++){let a=j*7+time*2;box(x+12*Math.cos(a),y+9*Math.sin(a)-4,2,2,K)}}
 for(let j=0;j<10;j++)box(x-5-j,y-6+j*.6+Math.sin(time*6+j*.4)*j*.26,2,7-j*.35,dark[t.i])
-hero(x,y+5+Math.sin(time*4+x),t.i,t.l)
+let lift=Math.max(0,(t.flash||0)-time)*16
+hero(x,y+5+Math.sin(time*4+x)-lift,t.i,t.l)
+if(lift>0)ring(x,y-6,12-lift,K,1)
 if(t.l)box(x-4,y-8,8,1,t.l===3?'white':'#ffce44')
 box(x-9,y+6,18,4,ink);for(let n=0;n<=t.l;n++)box(x-t.l*2-1+4*n,y+7,3,2,'#ffec67')}
 
+for(let o of holes){let {x,y,r}=o;ring(x,y,r*.58,'#7426ce88',5);ring(x,y,8,'#130d30',15)
+for(let j=0;j<46;j++){let a=time*5+j*.43,d=5+j*.45;box(x+Math.cos(a)*d,y+Math.sin(a)*d*.68,2,2,j%2?'#c062ff':'#fff')}}
 for(let e of en){
-let {x,y,big,boss,fast}=e,k=boss?2:big?1.35:1
+let {x,y,big,boss,fast}=e,k=boss?1.85:e.mini?.73:big?1.35:1
 box(x-6*k,y+4,Math.round(13*k),3,'#66323e77')
 c.save();c.translate(Math.round(x),Math.round(y-2*Math.sin(e.d*.25)));c.scale(k,k)
-sprite(-7,-6,['00001111110000','00113333331100','01234433333210','01344333333310','12331133311321','12331133311321','12333331333321','12233333333221','01222333322210','00111111111100'],[ink,boss?'#9e235e':'#467456',e.hit>0?'white':e.slow>0?'#62eaff':boss?'#ff6487':big?'#a493ff':fast?'#ffac34':'#aff332','#ffffbb'])
+sprite(-7,-6,['00001111110000','00113333331100','01234433333210','01344333333310','12331133311321','12331133311321','12333331333321','12233333333221','01222333322210','00111111111100'],[ink,boss?'#9e235e':'#467456',e.hit>0?'white':e.slow>0?'#62eaff':boss?(w===4?'#ff729b':w===8?'#54ccdd':'#b049ff'):e.split?'#ff7bad':e.mini?'#ffbad5':big?'#a493ff':fast?'#ffac34':'#aff332','#ffffbb'])
+if(e.split)sprite(-3,-8,['1100011','1210121','1111111'],['#b12868','#ffecfd'])
+if(e.shield>0)sprite(-7,-7,['00011111111000','00122333322100','01233322333210','12222222222221','11111122111111','00000011000000'],[ink,'#7891ab','#efffff'])
+if(boss&&w===12){ring(0,-1,9,'#b33bff');box(-4,-2,8,1,'#ff3159')}
 if(boss)sprite(-4,-10,['100010001','110111011','111111111','122222221'],['#ffdc42','#e57331'])
+if(e.freeze>time){box(-7,-7,14,12,'#8deaff99');ring(0,-1,8,'white')}
 c.restore();if(e.g>0)ring(x,y,8,'#94ff3f')
 box(x-7,y-k*9-5,14,2,ink);box(x-7,y-k*9-5,Math.ceil(14*e.h/e.max),2,'#ff4959')}
 for(let {x,y,i,l,r,z,q,v,u,a} of fx){
 let f=a/.38,K=colors[i];c.globalAlpha=1-f*f;c.shadowColor=K;c.shadowBlur=z===undefined?0:4+l
 if(z===undefined){box(x+a*v,y+a*u+45*a*a,2,2,f<.25?'white':K);continue}
-if(i==2||i==3){
+if(i>=4){
+c.strokeStyle=K;c.lineWidth=1+l*.4;c.beginPath();c.moveTo(x,y);c.lineTo(z,q);c.stroke()
+if(i==4){for(let j=0;j<8;j++){c.save();c.translate(z,q);c.rotate(j*Math.PI/4);let d=r*f;box(-1,d*.3,2,d*.7,'#95faff');box(-3,d*.7,6,2,'white');box(0,d,1,3,'white');c.restore()}}
+if(i==5){ring(z,q,r*f,'#944933',3);for(let j=0;j<8;j++){let a=j*.785;c.beginPath();c.moveTo(z,q);for(let n=1;n<6;n++)c.lineTo(z+Math.cos(a)*r*n*f/5+(n%2)*4,q+Math.sin(a)*r*n*f/5);c.strokeStyle='#642e21';c.stroke();box(z+Math.cos(a)*r*f,q+Math.sin(a)*r*f-8*Math.sin(f*3),4,4,K)}}
+if(i==6)for(let j=0;j<5;j++){c.beginPath();c.ellipse(z+Math.sin(7*f+j)*3,q+9-j*5,5+j*3+l,4,f*.3,f*10+j,f*10+j+4.8);c.strokeStyle=j%2?K:'white';c.stroke()}
+if(i==7)ring(z,q,r*(1-f),K,2)
+}else if(i==2||i==3){
 c.beginPath();c.moveTo(x,y)
 for(let j=1;j<10;j++){let b=j/10,X=x+(z-x)*b,Y=y+(q-y)*b;if(i==2)c.lineTo(X+R(9)-4,Y+R(9)-4);else{c.lineTo(X,Y+Math.sin(b*10+f*6)*4);box(X-2,Y-3,3,5,j%2?K:'#226c37')}}
 c.lineTo(z,q);c.lineWidth=3+l;c.strokeStyle=i==2?'#9662ff':'#247842';c.stroke();c.lineWidth=1+l*.45;c.strokeStyle=i==2?'#fff981':K;c.stroke()
