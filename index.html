@@ -41,13 +41,24 @@ section{font-size:12px;color:#c3d6fa;height:24px}#msg{text-align:right}nav butto
 #modal .medal{display:block;color:#ffe566;text-shadow:0 3px #ae5838,0 0 18px #ffa34c99;font-size:32px;animation:pop .55s ease-out}#modal .sub{color:#c6d5f8;font:12px monospace;display:block;margin:7px}
 @keyframes pop{from{transform:scale(.3) rotate(-8deg)}70%{transform:scale(1.15)}}
 #modal #nextZone{background:#61e5c7;color:#09192b;display:block;width:100%;margin-bottom:6px}#modal #nextZone[hidden],#modal #prefs2[hidden]{display:none}
+#modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#home #modes button{font: bold 12px monospace;padding:1px;color:#bfccff}#home #modes .active{background:#65f0ce;color:#0d243c;border-color:#a6ffec}
+#home #modeCopy{font:12px/1.35 monospace;min-height:32px;color:#c3e1ff;margin:3px}
+#home #progressText{font-size:12px}#home #settings button{height:44px;font-size:13px}#home #zones button{height:clamp(59px,7.7dvh,75px)}
+#home #zones b{font-size:14px}#zones span{font-size:14px}#zones button:disabled{opacity:.55}
+#home #lineup{width:min(69%,300px)}#home h1{font-size:36px}
+#quest{background:#080f23f7;position:fixed;inset:0;z-index:15;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom))}
+#quest,#quest *{touch-action:pan-y}#quest>div{max-width:412px;margin:auto;background:linear-gradient(145deg,#283f6e,#121c37 80%);padding:16px;border:2px solid #556f9d;border-radius:20px}
+#quest h2{color:#fff;font-size:23px;margin:9px 0}#quest p{font:15px/1.45 monospace;color:#e3ecff;margin:10px 0}#quest button{width:100%;margin-top:7px;height:auto;min-height:45px;padding:8px}#quest .pick{text-align:left;color:#72fcdc}
+#quest canvas{width:100%;border-radius:8px;margin:12px 0 0;background:#101936}#quest small{line-height:1.55}#quest .pick small{color:#dde7ff}#quest #questBack{color:#bdcafa;background:#13203b}
+#modal .storyEnd{font:13px/1.4 monospace;color:#a6f7ed;margin:6px 0}#modal #nextZone{font-size:13px}
+@media(max-width:365px){#home #modes button{font-size:10px}#zones span{font-size:12px}#home #zones b{font-size:11px}}
 </style>
 <main><header><strong>HERO <i>TIDE</i></strong><span id=hp></span><span id=gold></span><button id=speed>1×</button><button id=pause>II</button></header>
 <article><canvas id=map width=200 height=260></canvas><aside id=modal><h2 id=title></h2><div style="position:sticky;bottom:0;background:#10172e;padding:3px"><button id=nextZone hidden></button><button id=prefs2>Instellingen</button><button id=resume>Verder</button> <button id=reset>Opnieuw</button> <button id=back>Menu</button></div></aside></article>
 <section><b id=wave></b><span id=msg></span></section><nav id=cards></nav>
 <header id=panel><div id=stats></div><button id=up></button><button id=sell></button><button id=closeBtn>×</button></header>
-<footer><button id=info>?</button><button id=team></button><button id=go></button></footer></main><div id=home><div><button id=opts aria-label="Instellingen">⚙</button><h1>HERO <i>TIDE</i></h1><p>ISLAND DEFENSE   /   V0.9</p><canvas id=lineup width=208 height=31></canvas><label id=progressText></label><div id=settings><button id=modeBtn></button><button id=diffBtn></button><button id=book>Heldengids</button></div><button id=cont></button><div id=zones></div><p id=hint></p><p>Start met 70 munten. Kies Vonk, Aqua of Flora.<br>★ Win · ★★ 6+ levens · ★★★ 10 levens</p></div></div>
-<div id=codex hidden><div><div id=roster></div><canvas id=portrait width=46 height=40></canvas><h2 id=who></h2><p id=dataBox></p><div id=branches></div><p id=comboInfo></p><button id=done>Terug</button></div></div><div id=prefs hidden><div><h2>Instellingen</h2><p>Grafische kwaliteit</p><div id=quality></div><p id=qinfo></p><label>Weer<button id=weatherBtn></button></label><label>Retro muziek<button id=musicBtn></button></label><label>Geluidseffecten<button id=soundBtn></button></label><label for=volume>Volume <span id=percent></span></label><input id=volume type=range min=0 max=100><button id=savePrefs>Gereed</button></div></div><script>
+<footer><button id=info>?</button><button id=team></button><button id=go></button></footer></main><div id=home><div><button id=opts aria-label="Instellingen">⚙</button><h1>HERO <i>TIDE</i></h1><p>ISLAND DEFENSE   /   V1.0</p><canvas id=lineup width=208 height=31></canvas><label id=progressText></label><div id=modes></div><p id=modeCopy></p><div id=settings><button id=diffBtn></button><button id=book>Heldengids</button></div><button id=cont></button><div id=zones></div><p id=hint></p><p><span id=rules></span></p></div></div>
+<div id=codex hidden><div><div id=roster></div><canvas id=portrait width=46 height=40></canvas><h2 id=who></h2><p id=dataBox></p><div id=branches></div><p id=comboInfo></p><button id=done>Terug</button></div></div><div id=prefs hidden><div><h2>Instellingen</h2><p>Grafische kwaliteit</p><div id=quality></div><p id=qinfo></p><label>Weer<button id=weatherBtn></button></label><label>Retro muziek<button id=musicBtn></button></label><label>Geluidseffecten<button id=soundBtn></button></label><label for=volume>Volume <span id=percent></span></label><input id=volume type=range min=0 max=100><button id=savePrefs>Gereed</button></div></div><div id=quest hidden><div><small id=chapter></small><canvas id=scene width=180 height=66></canvas><h2 id=heading></h2><p id=dialogue></p><small id=mission></small><div id=choices></div><button id=questBack>Terug naar de kaart</button></div></div><script>
 const $=s=>document.getElementById(s),c=map.getContext('2d'),names=['Vonk','Aqua','Volt','Flora','Frost','Titan','Cyclone','Eclipse'],cost=[70,60,90,55,80,95,75,115],skill=['Vuurexplosie','Vertragende golf','Kettingbliksem','Gifdoorns','IJskristallen','Aardbeving','Windstoot','Zwart gat'],colors=['#ff7651','#52dcff','#ffdc4c','#85ed73','#bcfaff','#ffad69','#83ffce','#de94ff'],dark=['#af2141','#3254cc','#9a54c7','#168060','#5572e5','#8c4234','#087f94','#6726af']
 let ctx=c
 function box(x,y,w,h,k){ctx.fillStyle=k;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -124,21 +135,55 @@ function prefsUI(){
 volume.oninput=()=>{cfg.vol=+volume.value;percent.textContent=cfg.vol+'%';if(master)master.gain.value=cfg.vol/100;save()}
 opts.onclick=prefs2.onclick=()=>{prefs.hidden=false;prefsUI()}
 savePrefs.onclick=()=>{prefs.hidden=true;if(home.hidden)draw()}
+function wonStars(){return mode===3?diff+1:h===10?3:h>=6?2:1}
 function result(){
- let stars=h===10?3:h>=6?2:1
+ let stars=wonStars()
  sound(h?'win':'loss')
- pauseGame((h?'Eiland gered!':endless?'Endless voltooid':'Schild gebroken')+'<span class=sub>'+worlds[zone]+' · '+levels[diff]+'</span><span class=medal>'+(h?'★'.repeat(stars)+'☆'.repeat(3-stars):'Golf '+w)+'</span><div class=result>'+[[h?w:w-1,'Golven'],[h,'Levens'],[counts.kills,'Slimes'],[counts.boss,'Bazen'],[counts.combo,'Combo’s'],[counts.up,'Upgrades']].map(([v,n])=>'<span><b>'+v+'</b>'+n+'</span>').join('')+'</div>')
- nextZone.hidden=!h||zone===4;nextZone.textContent='Volgende · '+worlds[zone+1];nextZone.onclick=()=>begin(zone+1)
+ pauseGame((h?(mode===1?(zone===4?'Vijf bakens hersteld!':'Baken hersteld!'):mode===3?'Elite voltooid!':'Eiland gered!'):endless?'Endless voltooid':'Schild gebroken')+'<span class=sub>'+modesList[mode]+' · '+worlds[zone]+' · '+levels[diff]+'</span><span class=medal>'+(h?'★'.repeat(stars)+'☆'.repeat(3-stars):'Golf '+w)+'</span>'+(h&&mode===1?'<div class=storyEnd>'+story[zone][4]+'</div>':endless?'<div class=storyEnd>Kaartrecord · '+(record.high[zone+'-'+diff]||0)+' golven</div>':'')+'<div class=result>'+[[h?w:w-1,'Golven'],[h,'Levens'],[counts.kills,'Slimes'],[counts.boss,'Bazen'],[counts.combo,'Combo’s'],[counts.up,'Upgrades']].map(([v,n])=>'<span><b>'+v+'</b>'+n+'</span>').join('')+'</div>')
+ nextZone.hidden=!h||zone===4;nextZone.textContent='Volgende · '+worlds[zone+1];nextZone.onclick=()=>{let i=zone+1;menu();launch(i)}
 }
-let endless=false,diff=1,reading=false,view=0,labels=[]
+let endless=false,diff=record.diff??1,reading=false,view=0,labels=[]
 const levels=['Relaxed','Normaal','Expert'],paths=[['Zonnevlam','Vuurregen'],['Vloedgolf','Draaikolk'],['Donderslag','Stroomnet'],['Gifangel','Doornbos'],['IJsbreker','Poolnacht'],['Meteoriet','Breuklijn'],['Orkaan','Straalstroom'],['Supernova','Singulariteit']]
 const allies=[6,2,1,7,5,4,0,3],combos=['Vuurstorm','Kortsluiting','Kortsluiting','Gifnevel','IJsscherven','IJsscherven','Vuurstorm','Gifnevel']
 const base=[17,8,13,9,13,31,11,17],delay=[1.11,1.35,.96,.68,2.25,1.85,1.65,3.2]
 function power(t){return base[t.i]*(1+t.l*.78)*(t.path==1?1.18+t.l*.07:1)*(t.l==4?1.3:1)}
 function period(t){return delay[t.i]*(1-t.l*.12)*(t.path==2?.82:1)}
-function settingsUI(){modeBtn.textContent=endless?'∞ Endless':'30 golven';diffBtn.textContent=levels[diff];progressText.textContent=endless?'∞ Record · '+(record.scores?.[diff]||0)+' golven':'★ '+record.stars.reduce((a,b)=>a+b,0)+'/15   ·   '+need.filter(n=>n<=record.best).length+'/8 helden'}
-modeBtn.onclick=()=>{endless=!endless;settingsUI()}
-diffBtn.onclick=()=>{diff=(diff+1)%3;settingsUI()}
+const modesList=['Klassiek','Avontuur','Endless','Elite'],goals=[8,12,16,20,30],story=[
+['Het stille baken',3,'Vannacht doofde ons baken. Nu kruipen de slimes uit de rivier. Ik heb een lichtzaadje gevonden tussen de wortels. Houd de brug vrij terwijl ik het plant.','Het zaadje ontkiemt. De wortels wijzen naar een smederij in de vulkaan.','Het baken gloeit weer. In het licht zie je een spoor van as dat naar Lava Kingdom leidt.'],
+['De gebroken lens',0,'Bastion heeft de lens van het tweede baken verbrijzeld. Ik kan de scherven smelten, maar Umbra zit ons op de hielen. Dek de smederij!','De lens is klaar. Umbra stuurt helpers zodra hij de lavabrug bereikt.','Door de lens zie je een schaduw onder het ijs. Iemand heeft daar de zonnesleutel verstopt.'],
+['Het geheim onder het ijs',4,'De sleutel ligt diep in een bevroren meer. Elke keer dat Kloof zich splitst, scheurt het ijs verder. Geef me tijd om hem los te maken.','Ik heb hem! In het metaal staat het teken van de oude woestijnwachters.','De zonnesleutel opent een poort naar Desert Ruins. Aan de andere kant wacht Titan.'],
+['Het vijfde teken',5,'Vier bakens vormen een kring rond Neon City. Het vijfde stuurt hun licht naar de Eclipskoning. Ik moet het teken op deze tempel omdraaien.','Het teken draait. Bastion komt eraan met een nieuw pantser. Laat hem de tempel niet bereiken.','De tempel bundelt het licht van de eilanden. Alleen de toren in Neon City is nog donker.'],
+['De laatste dageraad',7,'De Eclipskoning draagt mijn oude masker. Hij kan licht opslokken, maar alleen uit één richting tegelijk. Laat alle bakens tegelijk schijnen.','De vier stralen raken het masker. Houd stand tot de Eclipskoning zelf verschijnt!','Het masker breekt. De slimes keren terug naar de rivier en voor het eerst in jaren ziet Neon City de zon opkomen. Alle vijf bakens branden.']]
+let mode=record.mode??(record.slot?.endless?2:0),gift=0
+record.slots??={};record.awards??={};record.high??={};record.cleared??=0
+if(record.slot){let old=record.slot;record.slots[(old.endless?2:0)+'-'+old.zone]=old;delete record.slot}
+endless=mode===2
+const key=(i=zone)=>mode+'-'+i,limit=()=>mode===1?goals[zone]:mode===3?12:30
+function settingsUI(){
+ endless=mode===2;record.mode=mode;record.diff=diff;save()
+ modes.innerHTML='';modesList.forEach((name,j)=>{let b=document.createElement('button');b.textContent=name;b.className=mode===j?'active':'';b.onclick=()=>{mode=j;menu()};modes.append(b)})
+ modeCopy.textContent=['Verdedig een eiland naar keuze in 30 golven.','De vijf bakens · Speel het verhaal en kies per hoofdstuk een kracht.','Elke 10 golven 100 munten en 1 leven extra. Na golf 30 elke 5 golven een baas.','12 golven · Maximaal 5 helden tegelijk. Eén doorgelaten slime en je verliest.'][mode]
+ rules.textContent=mode===3?'★ Relaxed · ★★ Normaal · ★★★ Expert':endless?'Je kaartrecord telt per moeilijkheidsgraad.':'★ Win · ★★ 6+ levens · ★★★ 10 levens'
+ diffBtn.textContent='Niveau · '+levels[diff]
+ progressText.textContent=[ '★ '+record.stars.reduce((a,b)=>a+b,0)+'/15 · '+need.filter(n=>n<=record.best).length+'/8 helden','◆ '+record.cleared+'/5 bakens','∞ Record · '+(record.scores?.[diff]||0)+' golven','★ '+worlds.filter((_,i)=>record.awards[key(i)]).length+'/5 eilanden'][mode]
+}
+function launch(i){
+ let slot=record.slots[key(i)]
+ if(slot)return begin(i,slot)
+ if(mode!==1)return begin(i)
+ if(i>record.cleared)return
+ build(i);let [name,id,line]=story[i];quest.hidden=false;quest.scrollTop=0
+ chapter.textContent='DE VIJF BAKENS   /   '+(i+1)+' VAN 5'
+ heading.textContent=name;dialogue.textContent=names[id]+' — “'+line+'”'
+ mission.textContent='Versla '+chiefs[goals[i]]+' in golf '+goals[i]+'. Kies je kracht voor dit hoofdstuk.'
+ let g=scene.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(preview,0,45,200,95,0,0,180,66)
+ g.fillStyle='#10193566';g.fillRect(0,0,180,66);ctx=g;g.save();g.scale(2,2);hero(18,30,id,4,1);g.restore()
+ for(let n=0;n<5;n++){let x=74+n*20;box(x,36,9,20,ink);box(x+2,37,5,18,'#637096');box(x-2,34,13,4,'#ffc554');box(x,26,9,8,n<=i?'#62ffff':'#1c2041');if(n<=i){box(x+2,21,5,10,'#adfff7');box(x+3,18,3,12,'white')}}
+ ctx=c;choices.innerHTML=''
+ ;[['Zonnekern','Alle helden doen 15% meer directe schade.'],['Maansteen','Je ontvangt 12 extra munten na elke golf.']].forEach(([n,d],j)=>{let b=document.createElement('button');b.className='pick';b.innerHTML=n+'<small>'+d+'</small>';b.onclick=()=>{quest.hidden=true;begin(i,null,j+1)};choices.append(b)})
+}
+questBack.onclick=()=>{quest.hidden=true;menu()}
+diffBtn.onclick=()=>{diff=(diff+1)%3;menu()}
 function showBook(i,upgrade=false){
 view=i;reading=!upgrade;codex.hidden=false;codex.scrollTop=0;paused=true
 roster.innerHTML='';roster.style.display=upgrade?'none':'grid'
@@ -162,18 +207,24 @@ for(let n=0;n<12;n++){let a=now*.002+n*.524;box(22+Math.cos(a)*17,22+Math.sin(a)
 hero(23,32+Math.sin(now*.004)*2,view,l,previewPath);ctx=c}
 const need=[0,0,2,0,3,5,7,9]
 function save(){try{localStorage.setItem('ht06',JSON.stringify(record))}catch{safe=false}}
-function checkpoint(){if(run||end)return;record.slot={counts:{...counts},endless,diff,zone,money,h,w,pads:JSON.parse(JSON.stringify(pads))};save()}
+function checkpoint(){if(run||end)return;record.slots[key()]={gift,stamp:Date.now(),counts:{...counts},endless,diff,zone,money,h,w,pads:JSON.parse(JSON.stringify(pads))};save()}
 function menu(){paused=true;drag=null;modal.style.display='none';home.hidden=false
 progressText.textContent='★ '+record.stars.reduce((a,b)=>a+b,0)+'/15   ·   '+need.filter(n=>n<=record.best).length+'/8 helden'
-settingsUI();cont.hidden=!record.slot
-if(record.slot)cont.textContent='Verder · '+(record.slot.endless?'∞ ':'')+levels[record.slot.diff??1]+' · '+worlds[record.slot.zone]+' · Golf '+(record.slot.w+1)
+settingsUI();let latest=Object.values(record.slots).filter(s=>record.slots[key(s.zone)]===s).sort((a,b)=>(b.stamp||0)-(a.stamp||0))[0]
+cont.hidden=!latest
+if(latest){cont.textContent='Verder · '+worlds[latest.zone]+' · Golf '+(latest.w+1);cont.onclick=()=>begin(latest.zone,latest)}
 let n=need.map((v,i)=>[v,i]).filter(([v])=>v>record.best).sort((a,b)=>a[0]-b[0])[0]
-hint.textContent=!safe?'Opslag niet beschikbaar in deze browser':(n?names[n[1]]+' komt vrij na golf '+n[0]:'Alle helden vrijgespeeld!')+' • Nieuwe kaart vervangt je lopende spel.'
+hint.textContent=!safe?'Opslag niet beschikbaar in deze browser':(n?names[n[1]]+' komt vrij na golf '+n[0]:'Alle helden vrijgespeeld!')+' • Per modus en eiland wordt je spel apart bewaard. Hervatten gebruikt het oorspronkelijke niveau.'
 zones.innerHTML='';pads=[]
-worlds.forEach((name,i)=>{build(i);let b=document.createElement('button');b.style.setProperty('--tone',['#80e3aa','#ff9e63','#83d9ff','#ffc871','#db94ff'][i]);b.innerHTML='<canvas width=100 height=80></canvas><span>'+name+'<small>'+['Bos • Rivierbochten','Vulkanen • Lavastromen','IJskliffen • Sneeuw','Tempels • Zandduinen','Hoogbouw • Neonlichten'][i]+'</small></span><b>'+('★'.repeat(record.stars[i])+'☆'.repeat(3-record.stars[i]))+'</b>';zones.append(b);let g=b.firstChild.getContext('2d');g.drawImage(preview,0,0,100,80);b.onclick=()=>begin(i)})
+worlds.forEach((name,i)=>{build(i);let b=document.createElement('button');b.style.setProperty('--tone',['#80e3aa','#ff9e63','#83d9ff','#ffc871','#db94ff'][i]);b.innerHTML='<canvas width=100 height=80></canvas><span>'+name+'<small>'+['Bos • Rivierbochten','Vulkanen • Lavastromen','IJskliffen • Sneeuw','Tempels • Zandduinen','Hoogbouw • Neonlichten'][i]+'</small></span><b>'+('★'.repeat(record.stars[i])+'☆'.repeat(3-record.stars[i]))+'</b>';zones.append(b);let g=b.firstChild.getContext('2d');g.drawImage(preview,0,0,100,80);let slot=record.slots[key(i)],badge=b.querySelector('b'),detail=b.querySelector('small'),stars=record.awards[key(i)]||0
+if(mode===1){detail.textContent=(i+1)+'. '+story[i][0];b.disabled=i>record.cleared}
+if(mode===1||mode===3)badge.textContent=b.disabled?'Op slot':'★'.repeat(stars)+'☆'.repeat(3-stars)
+if(mode===2)badge.textContent='∞ '+(record.high[i+'-'+diff]||0)
+if(slot)detail.textContent='▶ Golf '+(slot.w+1)+' · '+levels[slot.diff??1]
+b.onclick=()=>launch(i)})
 ctx=lineup.getContext('2d');ctx.clearRect(0,0,208,31);names.forEach((_,i)=>{ctx.globalAlpha=record.best>=need[i]?1:.33;hero(13+26*i,26,i,record.best>=need[i]?1:0)});ctx=c}
-function begin(i,slot){home.hidden=true;build(i);resetGame();if(slot){Object.assign(counts,slot.counts||{});endless=!!slot.endless;diff=slot.diff??1;money=slot.money;h=slot.h;w=slot.w;pads=slot.pads.map(p=>({...p,t:{...p.t,path:p.t.path||(p.t.l?1:0),cd:0,flash:0}}));ui()}checkpoint();draw()}
-cont.onclick=()=>begin(record.slot.zone,record.slot)
+function begin(i,slot,bonus=0){gift=slot?.gift??bonus;endless=mode===2;home.hidden=true;quest.hidden=true;build(i);resetGame();if(slot){Object.assign(counts,slot.counts||{});endless=!!slot.endless;diff=slot.diff??1;money=slot.money;h=slot.h;w=slot.w;pads=slot.pads.map(p=>({...p,t:{...p.t,path:p.t.path||(p.t.l?1:0),cd:0,flash:0}}));ui()}checkpoint();draw()}
+
 back.onclick=menu
 function build(i){zone=i;route=routes[i];seed=48+zone;let pal=[
 ['167fac','68e1de','734957','67ba58','96d955','58a655','4ea35a','488951','aa7051','ffd991','edb974','ffd28a','dda16c'],
@@ -212,13 +263,13 @@ let page=0,holes=[]
 const chiefs=new Proxy({4:'Kloof',8:'Bastion',12:'Umbra',16:'Kloof II',20:'Bastion II',24:'Umbra II',27:'Bastion III',30:'Eclipskoning'},{get:(o,k)=>o[k]||(+k>30&&+k%5==0?'Eclipskoning':'')})
 team.onclick=()=>{if(paused||drag)return;page=1-page;sel=null;pick=-1;ui()}
 let money,h,w,left,timer,en,fx,run,paused,end,sel,pick,drag,rate,time=0
-function resetGame(){counts={kills:0,boss:0,combo:0,up:0};labels=[];holes=[];page=0;money=70;h=10;w=left=0;en=[];fx=[];run=paused=end=false;sel=drag=null;pick=-1;rate=1;pads.length=0;modal.style.display='none';ui()}
+function resetGame(){counts={kills:0,boss:0,combo:0,up:0};labels=[];holes=[];page=0;money=70;h=mode===3?1:10;w=left=0;en=[];fx=[];run=paused=end=false;sel=drag=null;pick=-1;rate=1;pads.length=0;modal.style.display='none';ui()}
 function price(t){return Math.round(cost[t.i]*([.8,1.25,1.7,3.2][t.l]||0))}
 function range(t){return [53,55,49,60,54,46,57,62][t.i]+t.l*5+(t.path==2?8:0)}
 function ui(){
-hp.textContent='♥ '+h;gold.textContent='● '+money;wave.textContent='Golf '+w+(endless?' ∞':'/30');speed.textContent=rate+'×'
+hp.textContent='♥ '+h;gold.textContent='● '+money;wave.textContent='Golf '+w+(endless?' ∞':'/'+limit());speed.textContent=rate+'×'
 go.textContent=end?(h?'Gewonnen!':'Spel afgelopen'):run?'Slimes over · '+(left+en.length):'▶  Start golf '+(w+1)+(chiefs[w+1]?' · '+chiefs[w+1]:'');go.disabled=run||end
-msg.textContent=end?worlds[zone]:sel?skill[sel.t.i]:pick>=0?skill[pick]+' · kies plek':'Sleep een held op het veld'
+msg.textContent=end?worlds[zone]:sel?skill[sel.t.i]:pick>=0?skill[pick]+' · kies plek':mode===3?'Elite · '+pads.length+'/5 helden':mode===1?'H'+(zone+1)+' · '+(gift===1?'Zonnekern':'Maansteen'):endless?'∞ Beste · '+(record.high[zone+'-'+diff]||0):'Sleep een held op het veld'
 cards.style.display=sel?'none':'flex';panel.style.display=sel?'flex':'none'
 if(sel){let t=sel.t;stats.innerHTML=names[t.i]+' • '+(t.l+1)+'/5<small>'+(t.path?paths[t.i][t.path-1]:'Kies je pad')+'<br>Bereik '+range(t)+'</small>';up.textContent=t.l==4?'MAX':'↑ '+price(t);up.disabled=t.l==4;sell.innerHTML='Verkoop<small>+ '+Math.floor(t.p*.7)+'</small>'}
 team.textContent=page?'‹ Helden 1':'Helden 2 ›'
@@ -227,6 +278,7 @@ Array.from(cards.children).forEach((b,i)=>{b.style.display=(i>>2)==page?"block":
 function pos(e){let r=map.getBoundingClientRect();return {x:(e.clientX-r.left)*200/r.width,y:(e.clientY-r.top)*260/r.height}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 function block({x,y}){
+if(mode===3&&pads.length>=5)return "Maximaal 5 helden"
 if(x<17||x>183||y<15||y>246)return 'Te dicht bij het water'
 for(let j=1;j<route.length;j++){
 let [a,b]=route[j-1],[u,v]=route[j]
@@ -262,8 +314,8 @@ up.onclick=()=>{if(!paused&&sel&&sel.t.l<4)showBook(sel.t.i,true)};function buyU
 sell.onclick=()=>{if(paused||!sel)return;money+=Math.floor(sel.t.p*.7);pads.splice(pads.indexOf(sel),1);sel=null;ui();checkpoint()}
 speed.onclick=()=>{rate=3-rate;ui()}
 function pauseGame(s){nextZone.hidden=true;prefs2.hidden=end||s!=='Pauze';paused=true;drag=null;modal.style.display='block';$('title').innerHTML=s;resume.style.display=end?'none':''}
-pause.onclick=()=>{if(!end)pauseGame('Pauze')}
-info.onclick=()=>{if(!end)pauseGame('Hero Tide • 0.9<p>Sleep naar het veld of tik een held en dan het veld. Wissel via Helden 1/2. Tik een geplaatste held voor upgrades.<br><br>Vonk · explosie<br>Aqua · vertraagt groepen<br>Volt · kettingbliksem<br>Flora · gif<br>Frost · bevriest groepen<br>Titan · breekt pantser<br>Cyclone · blaast slimes terug<br>Eclipse · trekt slimes samen<br><br>Roze slimes splitsen. Staal dempt schade tot het breekt. Bazen weerstaan controle en kosten 10 levens.<br>4 Kloof · splitst in vier<br>8 Bastion · zwaar pantser<br>12 Umbra · roept helpers op<br>16 · 20 · 24 · 27 elitebazen<br>30 Eclipskoning · daarna elke 5 in Endless</p>')}
+pause.onclick=()=>{if(!end){pauseGame('Pauze');$('title').innerHTML+=' <span class=sub>'+modesList[mode]+' · '+levels[diff]+'<br>'+worlds[zone]+(mode===1?'<br>'+story[zone][0]+' · '+(gift===1?'Zonnekern':'Maansteen'):'')+'</span>'}}
+info.onclick=()=>{if(!end)pauseGame('Hero Tide • 1.0<p>Sleep naar het veld of tik een held en dan het veld. Wissel via Helden 1/2. Tik een geplaatste held voor upgrades.<br><br>Vonk · explosie<br>Aqua · vertraagt groepen<br>Volt · kettingbliksem<br>Flora · gif<br>Frost · bevriest groepen<br>Titan · breekt pantser<br>Cyclone · blaast slimes terug<br>Eclipse · trekt slimes samen<br><br>Roze slimes splitsen. Staal dempt schade tot het breekt. Bazen weerstaan controle en kosten 10 levens.<br>4 Kloof · splitst in vier<br>8 Bastion · zwaar pantser<br>12 Umbra · roept helpers op<br>16 · 20 · 24 · 27 elitebazen<br>30 Eclipskoning · daarna elke 5 in Endless</p>')}
 reset.onclick=()=>{resetGame();checkpoint();draw()};resume.onclick=()=>{paused=false;modal.style.display='none'}
 document.onvisibilitychange=()=>{if(document.hidden&&run&&!paused)pauseGame('Pauze')}
 go.onclick=()=>{if(run||paused||drag)return;checkpoint();sound("wave");run=true;left=6+Math.min(w,9)*2+Math.min(20,Math.max(0,w-12));w++;timer=0;sel=null;pick=-1;ui()}
@@ -300,7 +352,7 @@ let targets=i<2||i>=4?en.filter(b=>dist(e,b)<=r):[e]
 if(i==3&&t.path==2)targets=en.filter(b=>dist(p,b)<range(t)).slice(0,2)
 if(i==2){while(targets.length<2+l+(l==4?2:0)+(t.path==2?1:0)){let b=en.find(b=>b.h>0&&!targets.includes(b)&&dist(targets.at(-1),b)<36+l*5);if(!b)break;targets.push(b)}}
 let src={x:p.x,y:p.y-11}
-for(let b of targets){b.hit=.08;let hit=dmg*(t.path==1&&b.boss?1.25:1)
+for(let b of targets){b.hit=.08;let hit=dmg*(gift===1?1.15:1)*(t.path==1&&b.boss?1.25:1)
 b.tags??={}
 if(b.tags[allies[i]]>time&&!(b.react>time)){b.h-=hit*.75;counts.combo++;b.react=time+.65;burst(b,i,8);if(labels.length<4)labels.push({x:b.x,y:b.y,a:time,k:colors[i],name:combos[i]})}
 b.tags[i]=time+2
@@ -313,7 +365,27 @@ if(i==3){b.g=l==4?4:2;b.poison=dmg*.85}
 if(i==2||i==3||b===e)beam(src,b,i,l,r);if(i==2)src=b}
 }
 en=en.filter(e=>{if(e.h<=0){counts.kills++;if(e.boss)counts.boss++;sound(e.boss?"up":"pop");money+=e.mini?1:e.boss?35:w<5?5:6;if(e.split)for(let j=0;j<(e.boss?4:2);j++)child(e,j);burst(e,e.boss?0:e.fast?2:3,e.boss?55:16)}else if(e.d>=len-9)h=Math.max(0,h-(e.boss?10:1));else return true;ui();return false})
-en.push(...babies);if(!h||(!left&&!en.length)){run=false;if(endless&&h){record.scores??={};record.scores[diff]=Math.max(record.scores[diff]||0,w)}if(!h||(!endless&&w==30)){end=true;record.slot=null;if(h){record.stars[zone]=Math.max(record.stars[zone],h==10?3:h>=6?2:1);record.best=Math.max(30,record.best)}save();result()}else{money+=w<5?30:44;let found=record.best<w?need.indexOf(w):-1;record.best=Math.max(record.best,w);checkpoint();if(found>=0){page=found>>2;pick=-1;sel=null;pauseGame(names[found]+' vrijgespeeld!<p>'+skill[found]+' · '+cost[found]+' munten</p>')}}ui()}
+en.push(...babies);if(!h||(!left&&!en.length)){
+ run=false
+ if(endless&&h){record.scores??={};record.scores[diff]=Math.max(record.scores[diff]||0,w);record.high[zone+'-'+diff]=Math.max(record.high[zone+'-'+diff]||0,w)}
+ if(!h||(!endless&&w===limit())){
+ end=true;delete record.slots[key()]
+ if(h){if(mode===0)record.stars[zone]=Math.max(record.stars[zone],wonStars())
+ record.awards[key()]=Math.max(record.awards[key()]||0,wonStars())
+ if(mode===1)record.cleared=Math.max(record.cleared,zone+1)
+ record.best=Math.max(w,record.best)}
+ save();result()
+ }else{
+ money+=(w<5?30:44)+(gift===2?12:0)
+ let milestone=endless&&w%10===0,found=record.best<w?need.indexOf(w):-1
+ if(milestone){money+=100;h=Math.min(10,h+1)}
+ record.best=Math.max(record.best,w);checkpoint()
+ if(found>=0){page=found>>2;pick=-1;sel=null}
+ let note=found>=0?names[found]+' vrijgespeeld!<p>'+skill[found]+' · '+cost[found]+' munten</p>':''
+ if(mode===1&&w===Math.floor(limit()/2))note+='<p>'+names[story[zone][1]]+' — “'+story[zone][3]+'”</p>'
+ if(milestone)note='Golf '+w+' gehaald!<p>+100 munten · +1 leven (max. 10)</p>'
+ if(note)pauseGame(note)
+ }ui()}
 else {let boss=en.find(e=>e.boss);go.textContent=boss?chiefs[w]+' • '+Math.ceil(100*boss.h/boss.max)+'%':'Slimes over · '+(left+en.length)}
 }
 function ring(x,y,r,k,width=1){c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle=k;c.lineWidth=width;c.stroke()}
